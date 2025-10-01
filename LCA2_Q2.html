@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Check palindrome or not.</h2>
+
+<script>
+
+function isPalindrome(num) {
+  let n = num;
+  let count = 0;
+
+  while (n != 0) {
+    n = Math.floor(n / 10);
+    count++;
+  }
+
+  let arr = new Array(count);
+
+
+  for (let i = 0; i < count; i++) {
+    arr[i] = num % 10;
+    num = Math.floor(n / 10); 
+  }
+
+  let k = count - 1;
+  for (let j = 0; j < count / 2; j++) {
+    if (arr[j] != arr[k]) {
+      return false;
+    }
+    k=k-1;
+  }
+
+  return true;
+}
+
+let num1 = 121;
+let result1 = isPalindrome(num1) ? "Not Palindrome" : "Palindrome";
+
+
+document.write(num1 + " is " + result1 );
+</script>
+
+</body>
+</html>
